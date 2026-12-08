@@ -48,11 +48,14 @@ try {
     socket.send(JSON.stringify({ id: request, method, params }));
   });
   await send("Page.enable");
+  await send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-color-scheme", value: "light" }],
+  });
   for (const width of [320, 390, 768, 1440]) {
     await send("Emulation.setDeviceMetricsOverride", {
       width, height: 1000, deviceScaleFactor: 1, mobile: width < 760,
     });
-    for (const route of ["/", "/projects/", "/about/", "/contact/", "/projects/001-ananta/"]) {
+    for (const route of ["/", "/projects/", "/about/", "/contact/", "/projects/001-ananta/", "/missing-page/"]) {
       const loaded = new Promise((resolve, reject) => {
         const timeout = setTimeout(() => reject(new Error(`Load timeout: ${route}`)), 15000);
         const listener = ({ data }) => {
@@ -86,8 +89,49 @@ try {
         throw new Error(`${width}px ${route}: ${JSON.stringify(result)}`);
       }
       console.log(`PASS ${width}px ${route}: Geologica loaded, no overflow or broken images`);
+      const themeResult = await send("Runtime.evaluate", {
+        expression: `(() => {
+          const root = document.documentElement;
+          const button = document.querySelector('.theme-toggle');
+          const check = (condition, message) => { if (!condition) throw new Error(message); };
+          check(root.dataset.theme === 'light', 'Default or saved light theme not applied');
+          check(button && !button.hidden, 'Theme button unavailable');
+          check(getComputedStyle(button).borderWidth === '0px', 'Theme button has a border');
+          const bounds = button.getBoundingClientRect();
+          check(bounds.right <= innerWidth && bounds.left >= 0, 'Theme button outside viewport');
+          check(bounds.top < document.querySelector('.site-header').getBoundingClientRect().bottom, 'Theme button outside header');
+          for (const theme of ['dark', 'light']) {
+            button.click();
+            check(root.dataset.theme === theme, 'Theme did not toggle');
+            check(localStorage.getItem('arokrit-theme') === theme, 'Theme not saved');
+            check(button.getAttribute('aria-label') === 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode', 'Incorrect accessible label');
+            check(getComputedStyle(root).colorScheme === theme, 'Incorrect color scheme');
+            check(getComputedStyle(document.querySelector('.theme-' + (theme === 'dark' ? 'sun' : 'moon'))).display !== 'none', 'Incorrect glyph');
+            check(document.querySelector('meta[name="theme-color"]').content === (theme === 'dark' ? '#151515' : '#FDFBFB'), 'Incorrect browser theme color');
+            const styles = getComputedStyle(root);
+            check(styles.backgroundColor === (theme === 'dark' ? 'rgb(21, 21, 21)' : 'rgb(253, 251, 251)'), 'Background does not match brand kit');
+            check(styles.color === (theme === 'dark' ? 'rgb(253, 251, 251)' : 'rgb(21, 21, 21)'), 'Text does not match brand kit');
+            check(styles.getPropertyValue('--accent').trim() === '#FF7130', 'Accent does not match brand kit');
+            check(root.scrollWidth <= innerWidth, 'Theme caused overflow');
+          }
+          return true;
+        })()`,
+        returnByValue: true,
+      });
+      if (themeResult.result.value !== true) {
+        throw new Error(`${width}px ${route}: ${JSON.stringify(themeResult)}`);
+      }
+      console.log(`PASS ${width}px ${route}: light/dark toggle, glyphs, labels, and persistence`);
     }
   }
+  await send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-color-scheme", value: "dark" }],
+  });
+  const savedResult = await send("Runtime.evaluate", {
+    expression: `document.documentElement.dataset.theme === 'light'`,
+    returnByValue: true,
+  });
+  if (savedResult.result.value !== true) throw new Error("Device preference overrode saved theme");
 } finally {
   socket?.close();
   if (browser.exitCode === null) {

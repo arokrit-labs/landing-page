@@ -12,9 +12,14 @@ Status: pending examination, not registered.
 ## Stack and preview
 
 Plain HTML and shared CSS, with a self-hosted open-source Geologica font.
-Only a small copy script for contact details and project links, reused
-from the original site.
+Small scripts handle copying contact details and project links, and a shared
+sun/moon theme switch. The theme defaults to light until a choice is saved in
+browser storage, and applies before rendering to avoid a flash.
 No package dependencies or build step.
+
+The shared stylesheet uses the brand kit palette: orange `#FF7130`,
+charcoal `#151515`, and off-white `#FDFBFB`. Both themes use these colors,
+with blended tones for secondary text, borders, and selections.
 
 ```sh
 python3 preview.py
@@ -39,8 +44,10 @@ Optional browser smoke test (Node 22+ and Chromium, with the local server runnin
 node scripts/browser-check.mjs
 ```
 
-Checks all five main pages at 320, 390, 768, and 1440 pixels for horizontal
-overflow, font loading, headings, and broken images. Uses no npm packages.
+Checks all five main pages and the custom 404 at 320, 390, 768, and 1440 pixels
+for horizontal overflow, font loading, headings, and broken images. Also checks
+both themes, sun/moon glyphs, accessible labels, and saved preferences.
+Uses no npm packages.
 
 ## Content and migration
 
@@ -75,7 +82,7 @@ overflow, font loading, headings, and broken images. Uses no npm packages.
    Verify error handling on Apache before launch.
    Keep navikarana.io infrastructure unchanged until a separate
    migration decision.
-4. Include `public/`, `styles.css`, all page directories, `robots.txt`, and
+4. Include `public/`, `styles.css`, `theme.js`, all page directories, `robots.txt`, and
    `sitemap.xml` when publishing. No automatic deployment is configured.
 5. Decide any old-domain redirects separately. Existing GitHub organization,
    repositories, historical writing URLs, and nvkr.link services are untouched.
