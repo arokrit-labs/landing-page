@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Project Ananta | AROKRIT™ Labs</title>
+    <meta name="description" content="Project Ananta investigates distributed embedded control, fault detection, recovery, and degraded operation using a tracked robotic rover as its initial test platform.">
+    <meta name="theme-color" content="#faf9f6">
+    <link rel="canonical" href="https://arokrit.org/projects/001-ananta/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Arokrit Labs">
+    <meta property="og:title" content="Project Ananta — 001 | Arokrit Labs">
+    <meta property="og:description" content="Distributed Fault-Tolerant Robotic System. An experimental embedded-control architecture.">
+    <meta property="og:url" content="https://arokrit.org/projects/001-ananta/">
+    <meta property="og:image" content="https://arokrit.org/public/projects/ananta/og-image.jpg">
+    <meta property="og:image:alt" content="Concept illustration for Project Ananta, not a built prototype">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/contact/copy.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header container">
+      <a class="wordmark" href="/" aria-label="Arokrit Labs home">AROKRIT<sup>™</sup> Labs</a>
+      <nav aria-label="Main navigation"><a href="/">Home</a><a href="/projects/" aria-current="true">Projects</a><a href="/contact/">Contact</a><a href="/about/">About</a></nav>
+    </header>
+    <main id="main" class="container projects-page project-detail-page">
+      <header class="page-heading">
+        <div class="project-meta eyebrow">
+          <nav class="project-breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span aria-hidden="true">/</span><span class="project-number" aria-current="page">Project 001</span></nav>
+          <span aria-hidden="true">·</span>
+          <span class="status">In development<button class="copy-button project-copy" type="button" data-copy="https://arokrit.org/projects/001-ananta/" aria-label="Copy Project Ananta link" title="Copy link" hidden></button></span>
+        </div>
+        <h1>Project Ananta</h1>
+        <p class="project-subtitle">Distributed Fault-Tolerant Robotic System</p>
+        <ul class="tags" aria-label="Project topics"><li>Robotics</li><li>Embedded Systems</li><li>Distributed Control</li><li>Fault Tolerance</li><li>Real-Time Systems</li><li>Embedded Networking</li><li>Resilient Systems</li></ul>
+        <div class="resource-links">
+          <a href="https://github.com/navikarana-labs/ananta" target="_blank" rel="noopener noreferrer"><img src="/public/github.svg" width="20" height="20" alt=""> GitHub Repository</a>
+          <a href="https://loke.sh/blog/navikarana-project-ananta/build-logs/" target="_blank" rel="noopener noreferrer"><img src="/public/build-logs.svg" width="20" height="20" alt=""> Build Logs</a>
+          <a href="https://loke.sh/blog/navikarana-project-ananta/" target="_blank" rel="noopener noreferrer"><img src="/public/writing.svg" width="20" height="20" alt=""> Writing</a>
+        </div>
+        <div class="copy-status" role="status"></div>
+      </header>
+      <div class="prose">
+        <p>A distributed embedded-control system designed to detect and diagnose failures, reassign critical responsibilities, and recover safely. A tracked robotic rover will serve as its initial test platform.</p>
+      </div>
+      <section class="section-grid" aria-labelledby="concept-heading">
+        <h2 class="section-label" id="concept-heading">The Concept</h2>
+        <figure class="concept">
+          <img src="/public/projects/ananta/concept.png" width="1536" height="1024" decoding="async" alt="Concept illustration of a tracked robotic rover with a camera system">
+          <figcaption>AI-generated concept illustration of the robotic platform envisioned for Project Ananta. Final design may differ. This is not a photograph of a built prototype.</figcaption>
+        </figure>
+      </section>
+      <section class="section-grid" aria-labelledby="idea-heading">
+        <h2 class="section-label" id="idea-heading">The Idea</h2>
+        <div class="prose">
+          <p>Even the most reliable systems can experience failures. Ananta explores how multiple embedded controllers can work together, monitor each other, and take over critical tasks when something goes wrong.</p>
+          <p>The idea is to build and test these mechanisms on a tracked robotic platform, while exploring how the same approach could be applied to systems beyond robotics.</p>
+        </div>
+      </section>
+      <section class="section-grid" aria-labelledby="status-heading">
+        <h2 class="section-label" id="status-heading">Current Status</h2>
+        <div class="prose">
+          <p>Hardware and firmware bring-up is underway. USB flashing and console output have been verified on both STM32G431 boards. CAN initialization and loopback configuration are complete; frame transmission and reception are the next step.</p>
+          <p class="note">Last recorded status from the Navikarana Labs project page, preserved during the rebrand. See the <a href="https://loke.sh/blog/navikarana-project-ananta/build-logs/" target="_blank" rel="noopener noreferrer">build logs</a> and <a href="https://github.com/navikarana-labs/ananta/blob/main/PROGRESS.md" target="_blank" rel="noopener noreferrer">milestone checklist</a> for ongoing development.</p>
+        </div>
+      </section>
+      <section class="section-grid" aria-labelledby="architecture-heading">
+        <h2 class="section-label" id="architecture-heading">Initial Architecture</h2>
+        <div class="prose">
+          <p>The initial version (v0.1) of Ananta is planned around four embedded controllers connected over a <a href="https://en.wikipedia.org/wiki/CAN_bus" target="_blank" rel="noopener noreferrer">CAN network</a>.</p>
+          <p>Two controllers handle motion control, with one acting as a backup. The other two handle motor actuation, allowing either to take over if its counterpart fails. Additional hardware supports system monitoring, diagnostics, and safe control handover.</p>
+          <p>The tracked rover will also feature a remotely controlled camera for live viewing and observing its surroundings, operating independently of the core control system.</p>
+          <p>The architecture is being designed to support fault recovery without depending on a single controller for every critical function.</p>
+        </div>
+      </section>
+      <section class="section-grid" aria-labelledby="experiments-heading">
+        <h2 class="section-label" id="experiments-heading">Experiments</h2>
+        <div class="prose">
+          <p>Ananta will be tested through controlled fault injection to study how the system detects failures, diagnoses their causes, and recovers.</p>
+          <p>A <a href="https://www.raspberrypi.com/products/raspberry-pi-pico/" target="_blank" rel="noopener noreferrer">Raspberry Pi Pico</a> will serve as an independent fault-injection controller, allowing us to deliberately introduce failures such as controller power loss, firmware hangs, and communication interruptions.</p>
+          <p>The experiments will focus on measuring:</p>
+          <ul><li>Failure-detection and recovery latency</li><li>Successful recovery across repeated tests</li><li>Accuracy of fault diagnosis</li><li>Control interruption and degraded operation</li><li>Communication and computational overhead</li></ul>
+          <p>The results, including failures and limitations, will be documented as development progresses.</p>
+        </div>
+      </section>
+      <section class="section-grid" aria-labelledby="resources-heading">
+        <h2 class="section-label" id="resources-heading">Writing &amp; Resources</h2>
+        <div class="prose">
+          <ul class="resources">
+            <li><a href="https://loke.sh/blog/navikarana-project-ananta/build-logs/" target="_blank" rel="noopener noreferrer">Build logs</a><small>Development notes, experiments, and troubleshooting.</small></li>
+            <li><a href="https://loke.sh/blog/navikarana-project-ananta/introduction/" target="_blank" rel="noopener noreferrer">Introduction</a><small>The motivation, initial architecture, and goals for Ananta.</small></li>
+            <li><a href="https://github.com/navikarana-labs/ananta/blob/main/PROGRESS.md" target="_blank" rel="noopener noreferrer">Milestone checklist</a><small>Completed work and upcoming milestones in PROGRESS.md.</small></li>
+            <li><a href="https://arokrit.org/projects/001-ananta/">Project permalink</a><small>Direct link to this project on arokrit.org.</small></li>
+          </ul>
+          <p class="note">Project Ananta began under the Navikarana Labs name. Original repository and writing URLs are retained to preserve the project’s history.</p>
+        </div>
+      </section>
+      <section class="section-grid" aria-labelledby="share-heading">
+        <h2 class="section-label" id="share-heading">Share this project</h2>
+        <div class="project-share">
+          <a href="https://twitter.com/intent/tweet?text=Project%20Ananta%20%E2%80%94%20Distributed%20Fault-Tolerant%20Robotic%20System&amp;url=https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F" target="_blank" rel="noopener noreferrer">X/twitter</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.reddit.com/submit?url=https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F&amp;title=Project%20Ananta" target="_blank" rel="noopener noreferrer">Reddit</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="mailto:?subject=Project%20Ananta&amp;body=https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F">Email</a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F&amp;text=Project%20Ananta" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://wa.me/?text=Project%20Ananta%20https%3A%2F%2Farokrit.org%2Fprojects%2F001-ananta%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <button class="copy-button share-copy" type="button" data-copy="https://arokrit.org/projects/001-ananta/" hidden>Copy link</button>
+          <p class="copy-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer container">
+      <p class="footer-brand"><span class="copyright">© 2026</span> AROKRIT<sup>™</sup> Labs <a class="footer-source" href="https://github.com/navikarana-labs/arokrit.org" target="_blank" rel="noopener noreferrer">[Website source]</a></p>
+      <nav aria-label="Footer navigation">
+        <a href="mailto:hello@navikarana.io" aria-label="Email hello@navikarana.io" title="hello@navikarana.io">Email</a>
+        <a href="https://loke.sh/tags/?match=all&amp;tag=navikarana+labs&amp;tag=series" target="_blank" rel="noopener noreferrer">Writing <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        <a href="https://loke.sh/blog/newsletter/" target="_blank" rel="noopener noreferrer">Newsletter <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+        <a href="https://github.com/navikarana-labs" target="_blank" rel="noopener noreferrer">GitHub <svg class="external-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
+      </nav>
+    </footer>
+  </body>
+</html>
