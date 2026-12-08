@@ -57,7 +57,8 @@ Uses no npm packages.
   recorded bring-up progress, and resource links were preserved here.
 - Historical Navikarana references remain in About, Ananta provenance, and
   existing email/GitHub/writing/short-link URLs. Do not mass-replace these.
-- No old logo, favicon, tracking scripts, or deployment workflows are reused.
+- No old logo, favicon, or tracking scripts are reused. The deployment workflow
+  and its safety helpers are adapted from the Navikarana site for Arokrit.
 - No production redirects, external accounts, or old domain infrastructure
   have been changed.
 - Font license and content provenance: `THIRD-PARTY-NOTICES.md`.
@@ -83,8 +84,33 @@ Uses no npm packages.
    Keep navikarana.io infrastructure unchanged until a separate
    migration decision.
 4. Include `public/`, `styles.css`, `theme.js`, all page directories, `robots.txt`, and
-   `sitemap.xml` when publishing. No automatic deployment is configured.
+    `sitemap.xml` when publishing. See the deployment workflow below.
 5. Decide any old-domain redirects separately. Existing GitHub organization,
    repositories, historical writing URLs, and nvkr.link services are untouched.
 
 No commit, push, or deployment is part of the implementation.
+
+## Deployment workflow
+
+`.github/workflows/deploy.yml` deploys to **https://arokrit.org** over SSH.
+Configure repository secrets `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`,
+`DEPLOY_WEB_ROOT`, `DEPLOY_SSH_KEY`, and `DEPLOY_KNOWN_HOSTS` for Arokrit.
+Do not reuse a `DEPLOY_WEB_ROOT` pointing at the Navikarana site.
+Verify the SSH host key through a trusted channel before saving known hosts.
+
+The remote host needs Linux with `renameat2` directory exchange, Python 3,
+`tar`, and `sha256sum`. The existing document root must be a real directory
+with a writable parent on the same filesystem. Configure DNS, TLS, and Apache
+404 handling before deploying.
+
+To deploy, push to `main` with `[deploy]` in the latest commit message, or run
+the workflow manually on `main` and enter `DEPLOY` after checking the secrets.
+Other pushes do not deploy. The workflow validates the site, uploads only
+public files, verifies checksums, atomically swaps directories, and checks
+the public build identifier.
+
+The previous site remains in a sibling `.arokrit-release-<run>-<attempt>`
+directory. Public verification failure does not automatically roll back:
+inspect and recover manually. Only verified, unchanged Arokrit backups older
+than one hour are eligible for daily cleanup. Original checkouts, unknown
+builds, and Navikarana releases are not automatically removed.
