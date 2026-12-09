@@ -56,8 +56,9 @@ Uses no npm packages.
   inspected read-only. Ananta's technical content, concept illustration,
   recorded bring-up progress, and resource links were preserved here.
 - Public pages use Arokrit Labs branding and `hello@arokrit.org`.
-  Footer GitHub and website-source links point to
-  https://github.com/arokrit-labs/landing-page. Ananta links point to
+  Footer GitHub links point to https://github.com/arokrit-labs, while
+  website-source links point to https://github.com/arokrit-labs/landing-page.
+  Ananta links point to
   https://github.com/arokrit-labs/ananta, including its `main/PROGRESS.md`.
   Writing links use the `arokrit labs` tag on loke.sh and
   https://loke.sh/blog/arokrit-project-ananta/ with its build-log and
