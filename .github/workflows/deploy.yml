@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Confirm secrets target Arokrit hosting (not Navikarana) and type DEPLOY'
+        description: 'Confirm secrets target the Arokrit hosting directory and type DEPLOY'
         required: true
         type: string
 

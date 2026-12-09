@@ -55,8 +55,13 @@ Uses no npm packages.
 - The existing Navikarana Labs site was found at `../landing-page/` and
   inspected read-only. Ananta's technical content, concept illustration,
   recorded bring-up progress, and resource links were preserved here.
-- Historical Navikarana references remain in About, Ananta provenance, and
-  existing email/GitHub/writing/short-link URLs. Do not mass-replace these.
+- Public pages use Arokrit Labs branding and `hello@arokrit.org`.
+  Footer GitHub and website-source links point to
+  https://github.com/arokrit-labs/landing-page. Ananta links point to
+  https://github.com/arokrit-labs/ananta, including its `main/PROGRESS.md`.
+  Writing links use the `arokrit labs` tag on loke.sh and
+  https://loke.sh/blog/arokrit-project-ananta/ with its build-log and
+  introduction subpages.
 - No old logo, favicon, or tracking scripts are reused. The deployment workflow
   and its safety helpers are adapted from the Navikarana site for Arokrit.
 - No production redirects, external accounts, or old domain infrastructure
@@ -69,10 +74,9 @@ Uses no npm packages.
 
 ## Manual configuration before launch
 
-1. Configure and verify the desired Arokrit email address; it still needs
-   configuration. No new address is assumed.
-   The old site's `hello@navikarana.io` mailto link and idea submission URL
-   are retained. Confirm mailbox delivery and the form's operation.
+1. Configure and verify mailbox delivery for `hello@arokrit.org`, used
+   throughout the website. The old site's idea submission URL is retained;
+   confirm the form's operation.
 2. Review Ananta's preserved development status against the latest build
    logs before publication. No new research results have been asserted.
 3. Configure hosting/DNS/TLS for arokrit.org separately. Ensure the host
@@ -85,8 +89,9 @@ Uses no npm packages.
    migration decision.
 4. Include `public/`, `styles.css`, `theme.js`, all page directories, `robots.txt`, and
     `sitemap.xml` when publishing. See the deployment workflow below.
-5. Decide any old-domain redirects separately. Existing GitHub organization,
-   repositories, historical writing URLs, and nvkr.link services are untouched.
+5. Verify the Arokrit repository, `PROGRESS.md`, writing tag, and blog links
+   are available at the updated destinations. Decide old-domain redirects
+   separately; changing this website does not migrate external services.
 
 No commit, push, or deployment is part of the implementation.
 

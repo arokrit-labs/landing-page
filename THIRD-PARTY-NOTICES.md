@@ -13,8 +13,10 @@
 
 The project technical content and the existing concept and Open Graph images
 are preserved from `../landing-page/`. The concept is an AI-generated
-illustration, not evidence of a completed prototype. Original project links
-and recorded development status are retained.
+illustration, not evidence of a completed prototype. Recorded development
+status is retained. Project links now point to the Arokrit Labs Ananta
+repository at https://github.com/arokrit-labs/ananta and writing at
+https://loke.sh/blog/arokrit-project-ananta/.
 
 ## GitHub mark
 
