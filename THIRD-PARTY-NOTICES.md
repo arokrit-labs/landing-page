@@ -5,9 +5,6 @@
 - Copyright 2020 The Geologisk Project Authors.
 - Source: https://github.com/monokromskriftforlag/geologisk
 - License: SIL Open Font License 1.1; full text in `public/geologica-OFL.txt`.
-- The locally hosted Latin and extended Latin font subsets,
-  `public/geologica-latin.woff2` and `public/geologica-latin-ext.woff2`,
-  are reused from the existing Navikarana Labs website.
 
 ## Project Ananta assets and content
 
@@ -20,7 +17,6 @@ https://loke.sh/blog/arokrit-project-ananta/.
 
 ## GitHub mark
 
-- `public/github.svg` is reused from the existing Navikarana Labs website.
 - GitHub mark © GitHub, Inc.; use is subject to https://github.com/logos.
 - Used for links to the Project Ananta repository.
 
