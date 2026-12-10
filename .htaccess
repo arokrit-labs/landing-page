@@ -1,4 +1,5 @@
 ErrorDocument 404 /404.html
 
 RedirectMatch 302 ^/(github|gh)/?$ https://github.com/arokrit-labs
-RedirectMatch 302 ^/(newsletter|writing|blog)/?$ https://loke.sh/blog/newsletter/
+RedirectMatch 302 ^/newsletter/?$ https://loke.sh/blog/newsletter/
+RedirectMatch 302 ^/(writing|blog)/?$ https://loke.sh/tags/?match=all&tag=arokrit+labs&tag=series
