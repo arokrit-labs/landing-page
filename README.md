@@ -15,6 +15,18 @@ Then open http://localhost:8000.
 Third-party assets (fonts, icons) and their licenses are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
+### Validation
+
+Run `python3 scripts/validate.py` to check local links, assets, metadata,
+and sitemap coverage. Routes declared by `RedirectMatch` in `.htaccess`
+are accepted without a corresponding HTML file.
+
+Run redirect regression checks with:
+
+```sh
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+```
+
 ### Deployment
 
 GitHub Actions deploys the site over SSH when the latest commit pushed to `main`

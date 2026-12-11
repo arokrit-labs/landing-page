@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import shlex
 from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
@@ -58,8 +59,30 @@ def resolve(source, url):
     return target.resolve(), unquote(parsed.fragment)
 
 
+def redirect_patterns():
+    """Read the RedirectMatch routes served by Apache."""
+    patterns = []
+    for line in (ROOT / ".htaccess").read_text().splitlines():
+        parts = shlex.split(line, comments=True)
+        if parts and parts[0].lower() == "redirectmatch":
+            if len(parts) != 4 or parts[1] not in ("301", "302", "303", "307", "308"):
+                raise ValueError(f"Unsupported RedirectMatch directive: {line}")
+            patterns.append(re.compile(parts[2]))
+    return patterns
+
+
+def is_redirect(url, patterns):
+    parsed = urlsplit(url)
+    if parsed.netloc and parsed.netloc != "arokrit.org":
+        return False
+    if parsed.scheme and parsed.scheme not in ("http", "https"):
+        return False
+    return any(pattern.search(unquote(parsed.path)) for pattern in patterns)
+
+
 def validate():
     pages = {p.resolve(): Page(p) for p in ROOT.rglob("*.html")}
+    redirects = redirect_patterns()
     errors = []
     for path, page in pages.items():
         label = path.relative_to(ROOT)
@@ -80,7 +103,8 @@ def validate():
                 continue
             target, fragment = resolved
             if not target.is_file():
-                page.errors.append(f"Broken local link: {url}")
+                if not is_redirect(url, redirects):
+                    page.errors.append(f"Broken local link: {url}")
             elif fragment and target in pages and fragment not in pages[target].ids:
                 page.errors.append(f"Missing fragment: {url}")
         errors.extend(f"{label}: {error}" for error in page.errors)
