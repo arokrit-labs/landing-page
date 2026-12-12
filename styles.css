@@ -108,8 +108,8 @@ h1 sup { font-size: 0.35em; vertical-align: super; letter-spacing: 0; }
 .project > p + p, .prose p + p { margin-top: 20px; }
 .prose h3 + p { margin-top: 14px; }
 .project .project-subtitle { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin-top: 6px; font-size: 15.5px; line-height: 1.65; }
-.project-icons { display: inline-flex; align-items: center; }
-.project-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 4px; color: var(--ink); }
+.project-icons { display: inline-flex; align-items: center; margin-left: 12px; }
+.project-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 32px; border-radius: 4px; color: var(--ink); }
 .project-icon:hover { background: rgb(255 113 48 / 12%); }
 .project-icon img { width: 18px; height: 18px; filter: var(--icon-filter); }
 .text-link { display: inline-block; margin-top: 14px; font-size: 14.4px; }
@@ -140,15 +140,21 @@ h1 sup { font-size: 0.35em; vertical-align: super; letter-spacing: 0; }
 .resource-links img { width: 20px; height: 20px; filter: var(--icon-filter); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-block: 12px 20px; }
 .tags li { border: 1px solid var(--accent); border-radius: 3px; padding: 2px 7px; color: var(--muted); font-size: 10.8px; line-height: 1.5; }
+.tags > .tags-overflow { border: 0; padding: 0; display: flex; align-items: center; min-width: 24px; min-height: 23px; cursor: default; }
+.tags-overflow > ul { display: none; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.tags:hover > .tags-overflow > ul, .tags:focus-within > .tags-overflow > ul { display: flex; }
+.tags:hover > .tags-overflow > .tags-more, .tags:focus-within > .tags-overflow > .tags-more { display: none; }
 .breadcrumb { margin-bottom: 18px; gap: 7px; }
 .breadcrumb a, .breadcrumb span { font-size: 10.8px; color: var(--muted); }
 .concept { width: 100%; max-width: 630px; margin: 0; }
-.concept img { width: 81%; border: 1px solid var(--soft-line); }
+.concept img { width: 64.8%; border: 1px solid var(--soft-line); }
 figcaption { margin-top: 16px; padding: 7px 0 7px 16px; border-left: 4px solid var(--accent); color: var(--muted); font-size: 14.4px; font-style: italic; font-synthesis: style; line-height: 1.6; }
 .note { color: var(--muted); font-size: 12px; line-height: 1.7; }
 .resources { list-style: none; padding: 0; margin: 0 0 20px; }
 .resources li + li { margin-top: 20px; }
 .resources small { display: block; color: var(--muted); }
+.resources .writing-date { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.writing-date svg { flex-shrink: 0; }
 .contact-email { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-weight: 600; text-decoration-thickness: 2px; }
 .contact-details { padding-bottom: 68px; }
 .contact-details p { color: var(--ink); }
@@ -176,6 +182,8 @@ figcaption { margin-top: 16px; padding: 7px 0 7px 16px; border-left: 4px solid v
 .project-copy svg { width: 14px; height: 14px; }
 .project-copy:hover { background: rgb(255 113 48 / 12%); }
 .project-share { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; padding-top: 5px; font-size: 16.2px; }
+.project-share > a { display: inline-flex; align-items: center; gap: 7px; }
+.share-icon { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .copy-button.share-copy { width: auto; height: auto; margin: 0; gap: 7px; color: inherit; font: inherit; }
 .share-copy:hover { text-decoration: underline; text-underline-offset: 5px; }
 .project-share .copy-status { flex-basis: 100%; }
@@ -186,6 +194,7 @@ figcaption { margin-top: 16px; padding: 7px 0 7px 16px; border-left: 4px solid v
 }
 .notice { border-left: 3px solid var(--accent); padding-left: 16px; }
 .follow-note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--soft-line); }
+.projects-page .project .follow-note { color: var(--ink); }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 32px; padding-block: 20px 24px; margin-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.8px; }
 .site-footer > p { color: var(--ink); font-size: 12.6px; font-style: normal; margin-bottom: 5px; }
 .copyright { font-variant-numeric: tabular-nums; white-space: nowrap; }

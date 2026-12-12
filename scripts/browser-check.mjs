@@ -94,13 +94,13 @@ try {
           const root = document.documentElement;
           const button = document.querySelector('.theme-toggle');
           const check = (condition, message) => { if (!condition) throw new Error(message); };
-          check(root.dataset.theme === 'light', 'Default or saved light theme not applied');
+          check(root.dataset.theme === 'dark', 'Default or saved dark theme not applied');
           check(button && !button.hidden, 'Theme button unavailable');
           check(getComputedStyle(button).borderWidth === '0px', 'Theme button has a border');
           const bounds = button.getBoundingClientRect();
           check(bounds.right <= innerWidth && bounds.left >= 0, 'Theme button outside viewport');
           check(bounds.top < document.querySelector('.site-header').getBoundingClientRect().bottom, 'Theme button outside header');
-          for (const theme of ['dark', 'light']) {
+          for (const theme of ['light', 'dark']) {
             button.click();
             check(root.dataset.theme === theme, 'Theme did not toggle');
             check(localStorage.getItem('arokrit-theme') === theme, 'Theme not saved');
@@ -128,7 +128,7 @@ try {
     features: [{ name: "prefers-color-scheme", value: "dark" }],
   });
   const savedResult = await send("Runtime.evaluate", {
-    expression: `document.documentElement.dataset.theme === 'light'`,
+    expression: `document.documentElement.dataset.theme === 'dark'`,
     returnByValue: true,
   });
   if (savedResult.result.value !== true) throw new Error("Device preference overrode saved theme");

@@ -23,7 +23,7 @@
   };
 
   // Run before the stylesheet is rendered to avoid a light-theme flash.
-  applyTheme(savedTheme || "light");
+  applyTheme(savedTheme || "dark");
 
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector(".theme-toggle");
@@ -45,6 +45,6 @@
   window.addEventListener("storage", (event) => {
     if (event.key !== storageKey && event.key !== null) return;
     savedTheme = event.newValue === "light" || event.newValue === "dark" ? event.newValue : null;
-    applyTheme(savedTheme || "light");
+    applyTheme(savedTheme || "dark");
   });
 })();

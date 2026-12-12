@@ -25,10 +25,12 @@ https://loke.sh/blog/arokrit-project-ananta/.
 - Project: Font Awesome Free 6.7.2 by @fontawesome.
 - Copyright 2024 Fonticons, Inc.
 - Source: https://fontawesome.com / https://github.com/FortAwesome/Font-Awesome
-- `public/build-logs.svg` preserves the original site's `newspaper` solid
+- `public/build-logs.svg` uses the `newspaper` solid
   icon, used on the homepage, Projects listing, and Ananta detail page.
+- `public/checklist.svg` uses the `list-ul` solid icon on those same pages.
+- `public/writing.svg` adapts the `pen` solid icon with an added underline.
+- `public/github.svg` uses the `github` brand icon on those same pages.
 - Icon license: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
 - Full license information: https://fontawesome.com/license/free
 
-The writing glyph in `public/writing.svg` and the copy/external-link glyphs
-also preserve the original site's SVG paths.
+The copy/external-link glyphs preserve the original site's SVG paths.
