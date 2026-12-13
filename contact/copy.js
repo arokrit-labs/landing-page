@@ -30,7 +30,8 @@ if (navigator.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
         button.classList.add('is-copied');
-        setStatus(status, `Copied: ${button.dataset.copy}`, 4000);
+        const displayValue = button.dataset.copy.replace(/^https?:\/\//, '');
+        setStatus(status, `Copied: ${displayValue}`, 4000);
         timer = setTimeout(() => button.classList.remove('is-copied'), 2000);
       } catch {
         setStatus(status, 'Could not copy. Please select and copy the link or email address manually.');
